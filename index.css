@@ -1,0 +1,182 @@
+:root {
+  color-scheme: light;
+  --zest-bg-top: #f6fbf8;
+  --zest-bg-bottom: #e3f5ec;
+  --zest-text: #021f1c;
+  --zest-muted: #475569;
+  --zest-brand: #0f766e;
+  --zest-brand-deep: #064e40;
+  --zest-accent: #f97316;
+  --zest-soft: #f0fdf4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Outfit', sans-serif;
+  color: var(--zest-text);
+  background: linear-gradient(180deg, var(--zest-bg-top) 0%, var(--zest-bg-bottom) 100%);
+  overflow-x: hidden;
+}
+
+.font-serif {
+  font-family: 'Playfair Display', serif;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell-bg {
+  background:
+    radial-gradient(40rem 40rem at 10% -5%, rgba(15, 118, 110, 0.15), transparent 60%),
+    radial-gradient(30rem 30rem at 95% 5%, rgba(249, 115, 22, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(224, 245, 232, 0.95));
+}
+
+.surface-glass {
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+}
+
+.surface-card {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+}
+
+.btn-primary {
+  background: linear-gradient(120deg, var(--zest-brand), var(--zest-brand-deep));
+  color: #fff;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.04);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 1);
+}
+
+.glass-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(236, 253, 245, 0.8));
+  border: 1px solid rgba(15, 118, 110, 0.1);
+  box-shadow: 0 20px 45px rgba(15, 118, 110, 0.08);
+}
+
+.blurred-header {
+  transform: translateY(-2px);
+}
+
+.animate-fade-up {
+  animation: fadeUp 560ms cubic-bezier(0.21, 0.92, 0.31, 0.98) both;
+}
+
+.animate-fade-down {
+  animation: fadeDown 300ms ease-out both;
+}
+
+.float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  html,
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .surface-card {
+    border-radius: 1.2rem;
+  }
+
+  .surface-glass {
+    backdrop-filter: blur(10px);
+  }
+}
+
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #e7ecef;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #9aa7b0;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #748592;
+  }
+}

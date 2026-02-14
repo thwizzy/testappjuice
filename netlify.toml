@@ -1,0 +1,24 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/health"
+  to = "/.netlify/functions/health"
+  status = 200
+
+[[redirects]]
+  from = "/api/email/order-confirmation"
+  to = "/.netlify/functions/email-order-confirmation"
+  status = 200
+
+[[redirects]]
+  from = "/api/email/contact"
+  to = "/.netlify/functions/email-contact"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
